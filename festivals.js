@@ -155,7 +155,7 @@ Object.assign(dict,{
  regional:['Other calendar entries','अन्य कैलेंडर के पर्व','आन सूचीमे देल पाबनि','अन्यसूचीषु पर्वाणि'],
  monthList:['Month list','मासिक सूची','मासक सूची','माससूची'],
  moreDays:['Show all dates','सभी तारीखें देखें','सभ दिन देखू','सर्वाणि दिनानि पश्यतु'],
- lessDays:['Show highlights','प्रमुख पर्व देखें','मुख्य पाबनि देखू','मुख्यपर्वाणि पश्यतु'],
+ lessDays:['Show fewer dates','कम तारीखें देखें','कम दिन देखू','अल्पानि दिनानि पश्यतु'],
  compare:['The sources give different dates. Check your family’s tradition.','अलग स्रोतों में तिथियाँ भिन्न हैं। अपनी पारिवारिक परम्परा जाँचें।','स्रोत सभमे दिन भिन्न अछि। अपन पारिवारिक परम्परा देखू।','स्रोतस्सु दिनभेदः अस्ति। कुलपरम्पराम् अनुसरतु।'],
  moonDate:['Date subject to moon sighting.','तारीख चाँद दिखने पर निर्भर है।','दिन चान देखला पर निर्भर अछि।','दिनं चन्द्रदर्शनाधीनम्।'],
  also:['Other dates','अन्य तिथियाँ','आन दिन','अन्यदिनानि'],
@@ -179,7 +179,7 @@ function features(x){
  (more.length?`<div class="customs"><h4>${tr('regional')}</h4>${more.map(r=>'<p>'+(L?r.dev:r.en)+' '+refLink(x,r.key)+'</p>').join('')}${['0826','0124','0305','0310','0517','0616'].includes(k)?'<small>'+tr('moonDate')+'</small>':''}</div>`:'')+
  (other?`<div class="warning">${['0115','0110'].includes(k)?tr('dashNote'):tr('compare')}<br>${tr('also')} · ${other.map(id=>`<button class="link" onclick="jumpDay('${id}')">${date(days[id])}</button>`).join(' · ')}</div>`:'')
 }
-let collapsedMonth=''
+let expandedMonth=''
 function isEvent(x){return !!(festName(x)||x.f||x.v||/दशतार|अर्घ्य|अष्टमी|षष्ठी|तर्पण|पूजन|शयन|दशमी|विसर्जन|खरना|अवतार|शीतल|नवमी|स्नान|संक्रान्ति|कुशोत्पाटन|परिक्रमा|सप्तमी|आरम्भ|अन्नकूट|धारण|ऋषि|नववर्ष|बन्धन|बन्ध|प्रवेश|नवान्न|अष्टका|द्वादशी|मन्वादि|तृतीया|अष्टक|एकादशी/.test(x.notes))}
 function jumpDay(id){
  go(id,true)
@@ -187,15 +187,14 @@ function jumpDay(id){
 }
 function monthEntries(m){return keys.filter(k=>k.startsWith(m)&&isEvent(days[k])).map(k=>days[k])}
 function flipMonth(){
- collapsedMonth=collapsedMonth===period()?'':period()
+ expandedMonth=expandedMonth===period()?'':period()
  $('agenda').outerHTML=agenda(period())
- if(collapsedMonth)$('agenda').scrollIntoView({block:'start'})
+ if(!expandedMonth)$('agenda').scrollIntoView({block:'start'})
 }
 function agenda(m){
- let all=monthEntries(m),focus=all.filter(x=>named[stamp(x)]||x.summary),expanded=m!==collapsedMonth||!focus.length||focus.length===all.length
- let visible=expanded?all:focus
+ let all=monthEntries(m),expanded=m===expandedMonth,visible=expanded?all:all.slice(0,3)
  if(!all.length)return ''
- return `<section id="agenda" class="card"><div class="agendaHead"><h2>${icon('Festivals')}${tr('monthEvents')}</h2><span>${caption(m)}</span></div>${focus.length&&all.length>focus.length?`<button class="toggleDates" aria-expanded="${expanded}" onclick="flipMonth()">${expanded?tr('lessDays'):tr('moreDays')+' ('+num(all.length)+')'} ${icon('down')}</button>`:''}<div class="dates">${visible.map(x=>{
+ return `<section id="agenda" class="card"><div class="agendaHead"><h2>${icon('Festivals')}${tr('monthEvents')}</h2><span>${caption(m)}</span></div>${all.length>3?`<button class="toggleDates" aria-expanded="${expanded}" onclick="flipMonth()">${expanded?tr('lessDays'):tr('moreDays')+' ('+num(all.length)+')'} ${icon('down')}</button>`:''}<div class="dates">${visible.map(x=>{
  let title=festName(x)||note(x).split(/ • | । /).find(a=>/fast|व्रत|puja|पूजा|Ekadashi|एकादशी|Purnima|पूर्णिमा/i.test(a))||note(x).split(/ • | । /)[0],rest=[summary(x),extraName(x),note(x)].flatMap(t=>t.split(/ • | । /)).filter(s=>s&&!festKey(title).includes(festKey(s))&&!/Bhadra (ends|begins)|भद्रा समाप्ति|भद्रारम्भ|^Sun in |travel|यात्रा$|^Start of month|^End of month|मासान्त|मासादि/.test(s))
  return `<button class="listed ${x.id===selected?'picked':''}" onclick="jumpDay('${x.id}')"><span class="dateblock">${num(x.d.getUTCDate())}<small>${L?'रवि सोम मंगल बुध गुरु शुक्र शनि'.split(' ')[x.d.getUTCDay()]:wd(x.d.getUTCDay()).slice(0,3)}</small></span><span class="events"><b>${title}</b><small>${[...new Set(rest)].join(' · ')||lm(x.month)+' · '+ti(x)}</small>${!['0115','0110'].includes(stamp(x))&&(alsoDates[stamp(x)]||x.warning&&x.warning!==' Check ceremony dates. Page 2 and the daily table differ.')?'<em>'+tr('verify')+'</em>':''}</span>${icon('right')}</button>`
  }).join('')}</div></section>`

@@ -46,6 +46,7 @@ single|Single listing · verify|एक ही सूची में है · �
 verify|Check printed date|छपी तारीख जाँचें|छपल दिन जाँचू|मुद्रितदिनं परीक्षताम्
 note|The lists give ceremony dates only. Start and end times are not specified.|सूची में केवल दिन दिए हैं। आरंभ और समाप्ति का समय नहीं दिया गया है।|सूचीमे केवल दिन देल अछि। आरम्भ आ अन्तक समय नहि देल अछि।|सूच्यां दिनान्येव निर्दिष्टानि। आरम्भसमाप्तिसमयौ न निर्दिष्टौ।
 up|Coming up|आगामी पर्व|आबि रहल पाबनि|आगामीनि पर्वाणि
+showAllUpcoming|Show all dates|सभी तारीखें देखें|सभ दिन देखू|सर्वाणि दिनानि पश्यतु
 source|Original entry|मूल विवरण|मूल विवरण|मूललेखः
 help|How to read the Panchang|पंचांग कैसे पढ़ें|पञ्चाङ्ग कोना पढ़ी|पञ्चाङ्गपरिचयः
 g1|A lunar day can span two calendar dates. Check the printed row for its end time.|एक तिथि दो तारीखों में पड़ सकती है। समाप्ति का समय मूल पंक्ति में देखें।|एक तिथि दू दिन धरि भऽ सकैत अछि। समाप्तिक समय मूल पाँतिमे देखू।|एका तिथिः दिनद्वये भवितुमर्हति। समाप्तिकालं मूलपङ्क्तौ पश्यतु।
