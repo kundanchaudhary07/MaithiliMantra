@@ -28,6 +28,6 @@ The workflow in `.github/workflows/pages.yml` deploys the site when changes are 
 - The `.txt` files contain font licence notices for the bundled fonts.
 - `scans/` contains all 30 pages of the supplied Panchang. The project owner confirms permission to redistribute these scans.
 
-The edition covers 30 July 2026 to 18 July 2027. Month-day keys and featured dates belong to this edition. A later year needs new source data and updated indexes; the calendar does not automatically calculate future muhurats.
+The edition covers 30 July 2026 to 18 July 2027. Month-day keys and featured dates belong to this edition. A later year needs new source data and updated indexes; the calendar does not automatically calculate future muhurats. Only exact source-printed Bhadra transition times are called out as times; they are not auspicious windows. The Panchang lists ceremony dates but does not provide event-specific clock-time windows. Ceremony dates therefore show a notice to verify the local muhurat rather than an unsupported estimate.
 
 This export contains the static website without the ChatGPT hosting sign-in.

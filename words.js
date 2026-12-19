@@ -71,6 +71,8 @@ Object.assign(dict,{
  afterDay:['Next day','अगला दिन','अगिला दिन','अग्रिमदिनम्'],
  sunNote:['Fortnight times','पक्ष का समय','पक्षक समय','पक्षसमयः'],
  dayNotes:['Day notes','दिन की जानकारी','दिनक जानकारी','दिनविवरणम्'],
- datesFor:['Browse dates for','तारीखें देखें','दिन देखू','दिनानि पश्यतु']
+ datesFor:['Browse dates for','तारीखें देखें','दिन देखू','दिनानि पश्यतु'],
+ sourceTime:['Time printed in the Panchang · Bhadra transition, not an auspicious time','पंचांग में मुद्रित समय · भद्रा का आरम्भ/समाप्ति; यह शुभ मुहूर्त नहीं है','पञ्चाङ्गमे छपल समय · भद्राक आरम्भ/समाप्ति; ई शुभ मुहूर्त नहि अछि','पञ्चाङ्गे मुद्रितः समयः · भद्रायाः आरम्भः/समाप्तिः; अयं शुभमुहूर्तः नास्ति'],
+ muhurtaTimeUnavailable:['This Mithila Panchang lists the ceremony date, but does not publish its time window. Confirm a Darbhanga-specific muhurat with your family priest.','इस मिथिला पंचांग में संस्कार की तिथि दी है, समय-खंड नहीं। दरभंगा के स्थानीय मुहूर्त की पुष्टि अपने कुलपुरोहित से करें।','एहि मिथिला पञ्चाङ्गमे संस्कारक तिथि देल अछि, समय-खण्ड नहि। दरभंगाक स्थानीय मुहूर्त कुलपुरोहितसँ पक्का करू।','अस्मिन् मैथिलपञ्चाङ्गे संस्कारतिथिः अस्ति, समयावधिः नास्ति। दरभङ्गायाः स्थानीयमुहूर्तं कुलपुरोहितेन निश्चितं कुरुत।']
 })
 export { langs, codes, dict, tr, arr, num, lunar, mn, weekday, tn, sn, annualNames }

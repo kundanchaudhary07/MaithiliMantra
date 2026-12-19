@@ -81,6 +81,11 @@ html:not(:lang(en)) .day-title :is(b,h2){letter-spacing:0}
 .step:hover,.step:focus-visible{background:#fff6e3;color:#8f2825}
 .day-body{padding:16px 19px 0}
 .occasion{display:flex;gap:13px;align-items:center;padding:14px;background:#fff4dc;border:1px solid #f1deba;border-radius:13px;color:#612e1d;line-height:1.45}
+.printed-times{margin-top:10px;padding:10px 12px;border:1px solid #e8d2ae;border-radius:9px;background:#fffaf0;font-size:14px}
+.printed-times>strong{display:block;color:#80501f;font-size:13px;margin-bottom:5px}
+.printed-times>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.printed-times .link{flex:none}
+.printed-times .link svg{width:15px;height:15px}
 .occasion.quiet{background:#f9f6ee;border-color:#ede4d5;font-size:14px}
 .lamp{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:50%;color:#9c381c;background:#ffe1a7}
 .lamp svg{width:24px;height:24px}
@@ -101,6 +106,7 @@ html:not(:lang(en)) .day-title :is(b,h2){letter-spacing:0}
 .meaning summary{font-size:13px;justify-content:center;color:#776050;min-height:39px;text-align:center;gap:5px;font-weight:400}
 .ceremonies{border-top:1px solid var(--line);padding:15px 0}
 .ceremonies p{margin-top:6px}.rites{padding:6px 0 9px}
+.ceremonies .timing-note{margin:0 0 10px;padding:9px 11px;border-left:3px solid #bd7219;border-radius:4px;background:#fff8eb;color:#71533b;font-size:13px}
 .find-days{width:100%;background:#902e29;border-radius:10px;color:#fffaf1;font-weight:bold;font-size:15px;padding:12px;min-height:46px}
 .find-days:hover{color:white;background:#73211f}.find-days svg:last-child{width:16px}
 .evidence{display:flex;gap:6px;justify-content:space-between;border-top:1px solid var(--line);align-items:flex-start;position:relative}

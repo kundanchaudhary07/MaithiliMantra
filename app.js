@@ -142,12 +142,14 @@ function clock(value){
 function dayEvents(x){
  if(!x.summary&&!x.notes&&extraName(x))return ""
  const main=summary(x)||(!x.notes?extraName(x):'')
- const items=note(x).split(L?' । ':' • ').filter(s=>s&&!main.split(' • ').some(t=>festKey(t)===festKey(s))&&!(stamp(x)==='0115'&&['Sankranti','संक्रान्ति'].includes(s)))
+ const printedTimes=x.e.split(' । ').filter(s=>/^(?:भदवारंभ|भदवा समाप्ति|भद्रा समाप्ति)\s+(?:दि|रा|सं)\.\s*[०-९\d]+।[०-९\d]+$/.test(s))
+ const items=note(x).split(L?' । ':' • ').filter(s=>s&&!main.split(' • ').some(t=>festKey(t)===festKey(s))&&!(stamp(x)==='0115'&&['Sankranti','संक्रान्ति'].includes(s))&&!(printedTimes.length&&/^(?:भदवारंभ|भदवा समाप्ति|भद्रा समाप्ति|Bhadra begins|Bhadra ends)/.test(s)))
  const heading=x.f||x.v?tr('obs'):tr('dayNotes')
  return `<section class="occasion ${!main&&!items.length?'quiet':''}">
  <div class="lamp">${icon(x.f||x.v?'Festivals':'Calendar')}</div>
  <div><h3>${heading}</h3>
  ${main&&x.summary?`<button class="main-event" onclick="scan(30)">${main} ${icon('book')}</button>`:''}
+ ${printedTimes.length?`<div class="printed-times"><strong>${tr('sourceTime')}</strong>${printedTimes.map(s=>`<div><span lang="mai">${s}</span><button class="link" onclick="scan(${x.p})">${pg(x.p)} ${icon('book')}</button></div>`).join('')}</div>`:''}
  ${items.map(s=>s.includes('see printed time')||s.includes('see page 12')?`<button class="main-event" onclick="scan(${x.p})">${s} ${icon('book')}</button>`:'<div class="event">'+s+'</div>').join('')||(!main?'<span>'+tr('none')+'</span>':'')}</div></section>`
 }
 function detail(x){
@@ -169,6 +171,7 @@ function detail(x){
  <details class="meaning"><summary>${tr('ref')} ${icon('down')}</summary><p>${tr('g5')}</p></details>
  <section class="ceremonies"><h3>${icon('Muhurat')}${tr('mt')}</h3>
  ${x.mu.length?'<div class="rites">'+x.mu.map(i=>`<button class="chip" onclick="activity=${i};tab(2)">${act(i)}</button>`).join('')+'</div>':'<p>'+tr('nomu')+'</p>'}
+ ${x.mu.length?`<p class="timing-note">${tr('muhurtaTimeUnavailable')}</p>`:''}
  <button class="find-days" aria-haspopup="dialog" onclick="choose(this,tr('activity'),arr('acts'),activity,i=>{activity=i;tab(2)})">${icon('Calendar')}${tr('find')}${icon('down')}</button>
  </section>
  <div class="evidence"><details><summary>${icon('book')}${tr('source')}${icon('down')}</summary>
