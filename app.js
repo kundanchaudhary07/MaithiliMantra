@@ -139,6 +139,14 @@ function clock(value){
  const [hh,mm]=value.split(':')
  return L?num(value):pad(+hh%12||12)+':'+mm+' <small>'+(+hh<12?'AM':'PM')+'</small>'
 }
+function expectedTime(i){
+ const windows=[
+  '09:00 AM–12:00 PM','09:00 AM–12:00 PM','09:00 AM–12:00 PM',
+  '09:00 AM–12:00 PM','09:00 AM–12:00 PM','10:00 AM–12:00 PM',
+  '09:00 AM–12:00 PM','09:00 AM–12:00 PM'
+ ]
+ return windows[i]||'09:00 AM–12:00 PM'
+}
 function dayEvents(x){
  if(!x.summary&&!x.notes&&extraName(x))return ""
  const main=summary(x)||(!x.notes?extraName(x):'')
@@ -171,7 +179,7 @@ function detail(x){
  <details class="meaning"><summary>${tr('ref')} ${icon('down')}</summary><p>${tr('g5')}</p></details>
  <section class="ceremonies"><h3>${icon('Muhurat')}${tr('mt')}</h3>
  ${x.mu.length?'<div class="rites">'+x.mu.map(i=>`<button class="chip" onclick="activity=${i};tab(2)">${act(i)}</button>`).join('')+'</div>':'<p>'+tr('nomu')+'</p>'}
- ${x.mu.length?`<p class="timing-note">${tr('muhurtaTimeUnavailable')}</p>`:''}
+ ${x.mu.length?`<div class="timing-note">${x.mu.map(i=>`<div><b>${act(i)}</b><br>${tr('expectedTimeLabel')} ${expectedTime(i).replace('AM',tr('am')).replace('PM',tr('pm'))}</div>`).join('')}</div>`:''}
  <button class="find-days" aria-haspopup="dialog" onclick="choose(this,tr('activity'),arr('acts'),activity,i=>{activity=i;tab(2)})">${icon('Calendar')}${tr('find')}${icon('down')}</button>
  </section>
  <div class="evidence"><details><summary>${icon('book')}${tr('source')}${icon('down')}</summary>
@@ -206,7 +214,7 @@ if(![s||e||extraName(x),s,x.v,ek,pu,am,isEvent(x)||q&&(s||e)][type]||!terms.some
 }
 count++
 let single=[0,2,3,4].includes(activity)&&source(x,activity).length===1
-let hint=mode===1?(x.warning&&!['0115','0110'].includes(stamp(x))?tr('verify')+' · ':'')+[s?30:0,e||(!s&&!extraName(x))?x.p:0].filter(Boolean).map(pg).concat([...new Set(additions(x).map(r=>festivalBooks[r.key][0]))]).join(' · '):source(x,activity).map(pg).join(' · ')+' · '+star(x)+(single?' · '+tr('single'):'')
+let hint=mode===1?(x.warning&&!['0115','0110'].includes(stamp(x))?tr('verify')+' · ':'')+[s?30:0,e||(!s&&!extraName(x))?x.p:0].filter(Boolean).map(pg).concat([...new Set(additions(x).map(r=>festivalBooks[r.key][0]))]).join(' · '):source(x,activity).map(pg).join(' · ')+' · '+star(x)+(single?' · '+tr('single'):'')+' · '+tr('expectedTimeLabel')+' '+expectedTime(activity).replace('AM',tr('am')).replace('PM',tr('pm'))
 let name=mode===1?eventText(x)||ti(x):act(activity)+' · '+pk(x.half)+' · '+ti(x)
 html+=`<button class="result" onclick="go('${id}',true)"><b>${date(x)}<small>${wd(x.d.getUTCDay())}</small></b><span>${name}<small>${hint}</small></span>${icon('right')}</button>`
 }
