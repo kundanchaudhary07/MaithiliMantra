@@ -1,5 +1,6 @@
 const langs=['English','हिन्दी','मैथिली','संस्कृतम्'], codes=['en','hi','mai','sa']
-export let L=Math.max(0,codes.indexOf(localStorage.getItem('mithila-lang')))
+const storedLanguageIndex=codes.indexOf(localStorage.getItem('mithila-lang'))
+export let L=storedLanguageIndex<0?1:storedLanguageIndex
 export function setLanguage(index){L=index;localStorage.setItem('mithila-lang',codes[index])}
 const dict=Object.fromEntries(`brand|Mithila Mantra|मिथिला मंत्र|मिथिला मन्त्र|मिथिलामन्त्रः
 nav|Calendar,Festivals,Muhurat|कैलेंडर,पर्व,मुहूर्त|दिनदर्शिका,पाबनि,मुहूर्त|दिनदर्शिका,पर्वाणि,मुहूर्ताः
